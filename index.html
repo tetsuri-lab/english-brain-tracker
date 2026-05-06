@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英語脳 Training Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:        #f5f2ee;
+      --surface:   #ffffff;
+      --surface2:  #f0ece7;
+      --surface3:  #e8e3dc;
+      --gold:      #b8882a;
+      --gold-soft: rgba(184,136,42,0.10);
+      --gold-glow: rgba(184,136,42,0.28);
+      --cream:     #2c2620;
+      --cream-dim: #8a8278;
+      --green:     #3a9478;
+      --border:    rgba(0,0,0,0.08);
+      --shadow:    0 4px 20px rgba(0,0,0,0.10);
+      --radius:    14px;
+      --ff-disp:   'Syne', sans-serif;
+      --ff-body:   'Noto Serif JP', serif;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { font-size:16px; }
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: var(--ff-body);
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    /* ─── APP SHELL ─── */
+    .app {
+      display: grid;
+      grid-template-rows: 60px 1fr 68px;
+      height: 100dvh;
+      max-width: 640px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      z-index: 10;
+    }
+    .hd-title {
+      font-family: var(--ff-disp);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, var(--gold) 0%, #c8a040 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hd-sub {
+      font-size: 0.68rem;
+      color: var(--cream-dim);
+      font-family: var(--ff-disp);
+      letter-spacing: 0.04em;
+    }
+    .streak-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212,168,83,0.28);
+      border-radius: 999px;
+      padding: 5px 14px 5px 10px;
+    }
+    .streak-fire { font-size: 1rem; }
+    .streak-num {
+      font-family: var(--ff-disp);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .streak-label {
+      font-size: 0.72rem;
+      color: var(--cream-dim);
+    }
+
+    /* ─── MAIN ─── */
+    main {
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+    .view { display: none; padding: 24px 20px 36px; }
+    .view.active { display: block; }
+
+    /* ─── BOTTOM NAV ─── */
+    nav {
+      display: flex;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .nb {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 0;
+      background: none;
+      border: none;
+      color: var(--cream-dim);
+      font-family: var(--ff-body);
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nb-icon { font-size: 1.25rem; line-height:1; transition: transform 0.2s; }
+    .nb.active { color: var(--gold); }
+    .nb.active .nb-icon { transform: translateY(-2px); filter: drop-shadow(0 0 6px var(--gold-glow)); }
+    .nb.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 28px; height: 2px;
+      background: var(--gold);
+      border-radius: 2px 2px 0 0;
+    }
+
+    /* ─── SECTION LABEL ─── */
+    .sec-label {
+      font-family: var(--ff-disp);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    /* ═══════════════════════════
+       TODAY VIEW
+    ═══════════════════════════ */
+    .today-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .day-badge {
+      display: inline-block;
+      font-family: var(--ff-disp);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(212,168,83,0.25);
+      border-radius: 999px;
+      padding: 4px 14px;
+      margin-bottom: 10px;
+    }
+    .today-date {
+      font-family: var(--ff-disp);
+      font-size: 0.82rem;
+      color: var(--cream-dim);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .phase-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    /* Progress ring */
+    .ring-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 20px 0 28px;
+      gap: 8px;
+    }
+    .ring-outer { position: relative; width: 96px; height: 96px; }
+    .ring-outer svg { transform: rotate(-90deg); }
+    .ring-bg   { fill:none; stroke:var(--surface3); stroke-width:7; }
+    .ring-fg   { fill:none; stroke:var(--gold); stroke-width:7; stroke-linecap:round;
+                 stroke-dasharray:276.46; stroke-dashoffset:276.46;
+                 transition:stroke-dashoffset .5s cubic-bezier(.4,0,.2,1); }
+    .ring-fg.complete { stroke: var(--green); }
+    .ring-inner {
+      position:absolute; inset:0;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+    }
+    .ring-pct {
+      font-family: var(--ff-disp);
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--cream);
+    }
+    .ring-of {
+      font-size: 0.6rem;
+      color: var(--cream-dim);
+      margin-top: 1px;
+    }
+    .ring-msg {
+      font-size: 0.78rem;
+      color: var(--cream-dim);
+      text-align: center;
+    }
+
+    /* Task cards */
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px 8px;
+      margin-bottom: 16px;
+    }
+    .tc-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tc-icon { font-size: 1.3rem; }
+    .tc-title { font-size: 0.9rem; font-weight: 600; flex:1; }
+    .tc-time {
+      font-family: var(--ff-disp);
+      font-size: 0.75rem;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-radius: 999px;
+      padding: 2px 10px;
+    }
+
+    /* Task row */
+    .task-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      transition: opacity 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .task-row:last-child { border-bottom: none; }
+    .task-row:active { opacity: 0.65; }
+
+    .check-circle {
+      flex-shrink: 0;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--cream-dim);
+      display: flex; align-items:center; justify-content:center;
+      transition: all 0.25s cubic-bezier(.4,0,.2,1);
+    }
+    .check-circle.on {
+      background: var(--gold);
+      border-color: var(--gold);
+      box-shadow: 0 0 14px var(--gold-glow);
+    }
+    .check-circle.on::after { content:'✓'; color:#fff; font-size:0.8rem; font-weight:800; }
+
+    .task-text { flex:1; font-size:0.87rem; line-height:1.45; transition:color 0.2s; }
+    .task-text.done { color: var(--cream-dim); text-decoration: line-through; }
+    .task-mins { font-family:var(--ff-disp); font-size:0.7rem; color:var(--cream-dim); white-space:nowrap; }
+
+    /* Complete banner */
+    .done-banner {
+      display: none;
+      background: linear-gradient(135deg,
+        rgba(58,148,120,0.10) 0%,
+        rgba(184,136,42,0.08) 100%);
+      border: 1px solid rgba(58,148,120,0.3);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+      margin-top: 4px;
+    }
+    .done-banner.show { display: block; }
+    .done-banner .emoji { font-size: 1.5rem; margin-bottom: 6px; }
+    .done-banner p { font-size: 0.88rem; line-height: 1.6; }
+    .done-banner strong { color: var(--gold); }
+
+    /* ═══════════════════════════
+       METHOD VIEW
+    ═══════════════════════════ */
+    .phase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .pc-month {
+      font-family: var(--ff-disp);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .pc-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .pc-period { font-size: 0.75rem; color: var(--cream-dim); margin-bottom: 10px; }
+    .pc-goal {
+      font-size: 0.85rem;
+      color: var(--cream);
+      line-height: 1.6;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pc-points { list-style:none; }
+    .pc-points li {
+      display: flex; gap: 8px;
+      font-size: 0.82rem;
+      color: var(--cream-dim);
+      line-height: 1.6;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .pc-points li:last-child { border-bottom:none; }
+    .pc-points li::before { content:'▸'; color:var(--gold); flex-shrink:0; margin-top:1px; }
+
+    .routine-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .rc-head {
+      display: flex; align-items:center; gap:10px;
+      margin-bottom: 14px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rc-icon { font-size: 1.3rem; }
+    .rc-title { font-size: 0.92rem; font-weight: 600; flex:1; }
+    .rc-dur {
+      font-family: var(--ff-disp);
+      font-size: 0.72rem;
+      color: var(--cream-dim);
+      background: var(--surface2);
+      border-radius: 999px;
+      padding: 3px 12px;
+    }
+    .rc-items { list-style:none; }
+    .rc-items li {
+      display: flex; gap: 8px;
+      font-size: 0.83rem;
+      line-height: 1.65;
+      color: var(--cream-dim);
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .rc-items li:last-child { border-bottom:none; }
+    .rc-items li::before { content:'▸'; color:var(--gold); flex-shrink:0; margin-top:2px; }
+
+    .mindset-card {
+      background: linear-gradient(135deg, rgba(184,136,42,0.07) 0%, rgba(58,148,120,0.05) 100%);
+      border: 1px solid rgba(184,136,42,0.18);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 4px;
+    }
+    .mindset-card h3 { font-size:0.9rem; color:var(--gold); margin-bottom:12px; font-weight:600; }
+    .mindset-item {
+      display: flex; gap: 10px;
+      font-size: 0.83rem;
+      line-height: 1.65;
+      color: var(--cream-dim);
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .mindset-item:last-child { border-bottom:none; padding-bottom:0; }
+    .mindset-item .mi-mark { color:var(--green); flex-shrink:0; }
+    .mindset-item strong { color:var(--cream); }
+
+    /* ═══════════════════════════
+       CALENDAR VIEW
+    ═══════════════════════════ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 10px;
+      text-align: center;
+    }
+    .stat-val {
+      font-family: var(--ff-disp);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-lbl { font-size:0.7rem; color:var(--cream-dim); margin-top:5px; line-height:1.35; }
+
+    .legend {
+      display: flex; gap:16px; flex-wrap:wrap;
+      margin-bottom: 20px;
+    }
+    .li { display:flex; align-items:center; gap:6px; font-size:0.72rem; color:var(--cream-dim); }
+    .li-dot { width:12px; height:12px; border-radius:3px; flex-shrink:0; }
+    .ld-0 { background:var(--surface); border:1px solid var(--border); }
+    .ld-p { background:rgba(184,136,42,0.28); }
+    .ld-f { background:var(--gold); }
+    .ld-x { background:var(--surface2); opacity:0.6; border:1px solid var(--border); }
+
+    .cal-month { margin-bottom: 28px; }
+    .cal-month-title {
+      font-family: var(--ff-disp);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      margin-bottom: 10px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7,1fr);
+      gap: 3px;
+    }
+    .cal-dow {
+      text-align: center;
+      font-family: var(--ff-disp);
+      font-size: 0.6rem;
+      color: var(--cream-dim);
+      padding-bottom: 5px;
+    }
+    .cal-dow.sun { color: #c87070; }
+    .cal-dow.sat { color: #7090c8; }
+
+    .cal-cell {
+      aspect-ratio: 1;
+      border-radius: 7px;
+      display: flex; align-items:center; justify-content:center;
+      font-family: var(--ff-disp);
+      font-size: 0.68rem;
+      font-weight: 500;
+      transition: transform 0.1s, box-shadow 0.1s;
+      position: relative;
+    }
+    .cal-cell.empty { }
+    .cal-cell.out-range { color:rgba(0,0,0,0.18); }
+    .cal-cell.future   { color:rgba(0,0,0,0.28); }
+    .cal-cell.no-rec   { background:var(--surface); color:var(--cream); border:1px solid var(--border); }
+    .cal-cell.partial  { background:rgba(184,136,42,0.22); color:var(--gold); }
+    .cal-cell.full     { background:var(--gold); color:#fff; font-weight:700;
+                         box-shadow:0 2px 8px var(--gold-glow); }
+    .cal-cell.is-today { outline:2px solid var(--gold); outline-offset:1px; }
+    .cal-cell.full.is-today { outline-color: var(--green); }
+    .cal-cell:not(.empty):not(.out-range):not(.future):active {
+      transform: scale(0.88);
+    }
+
+    @media (max-width: 380px) {
+      .cal-cell { font-size:0.6rem; border-radius:5px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div>
+      <div class="hd-title">英語脳 Training Log</div>
+      <div class="hd-sub" id="hd-date">2026.05.06</div>
+    </div>
+    <div class="streak-pill">
+      <span class="streak-fire">🔥</span>
+      <span class="streak-num" id="streak-num">0</span>
+      <span class="streak-label">日連続</span>
+    </div>
+  </header>
+
+  <!-- ── MAIN ── -->
+  <main>
+
+    <!-- TODAY -->
+    <div class="view active" id="view-today">
+      <div class="today-header">
+        <div class="day-badge" id="day-badge">DAY 1</div>
+        <div class="today-date" id="today-date"></div>
+        <div class="phase-name" id="phase-name"></div>
+      </div>
+
+      <!-- Progress ring -->
+      <div class="ring-wrap">
+        <div class="ring-outer">
+          <svg width="96" height="96" viewBox="0 0 96 96">
+            <circle class="ring-bg" cx="48" cy="48" r="44"/>
+            <circle class="ring-fg" id="ring-fg" cx="48" cy="48" r="44"/>
+          </svg>
+          <div class="ring-inner">
+            <div class="ring-pct" id="ring-pct">0%</div>
+            <div class="ring-of" id="ring-of">0/5 完了</div>
+          </div>
+        </div>
+        <div class="ring-msg" id="ring-msg">今日もトレーニング開始！</div>
+      </div>
+
+      <!-- 移動時間タスク -->
+      <div class="task-card">
+        <div class="tc-header">
+          <span class="tc-icon">🚃</span>
+          <span class="tc-title">移動時間 — インプット</span>
+          <span class="tc-time">60分</span>
+        </div>
+        <div id="train-tasks"></div>
+      </div>
+
+      <!-- 声出しタスク -->
+      <div class="task-card">
+        <div class="tc-header">
+          <span class="tc-icon">🗣️</span>
+          <span class="tc-title">声を出す時間 — アウトプット</span>
+          <span class="tc-time">30分</span>
+        </div>
+        <div id="speak-tasks"></div>
+      </div>
+
+      <!-- 完了バナー -->
+      <div class="done-banner" id="done-banner">
+        <div class="emoji">🎉</div>
+        <p>今日のトレーニング<strong>完了</strong>！<br>英語脳回路が着実に育っています。</p>
+      </div>
+    </div>
+
+    <!-- METHOD -->
+    <div class="view" id="view-method">
+      <div class="sec-label">3ヶ月 ロードマップ</div>
+      <div id="phase-cards"></div>
+
+      <div class="sec-label" style="margin-top:28px">1日のルーティン</div>
+
+      <div class="routine-card">
+        <div class="rc-head">
+          <span class="rc-icon">🚃</span>
+          <span class="rc-title">移動時間（インプット）</span>
+          <span class="rc-dur">60分</span>
+        </div>
+        <ul class="rc-items">
+          <li>サマー先生のパターン理解＆リスニング（30分）—テキストで意味を理解。イヤホンで音声を繰り返し聴き、「サイレント・シャドーイング」（口の動きだけ真似る）で後の発声をスムーズにする。</li>
+          <li>自分専用フレーズ作成（15分）—ClaudeなどのAIに「○○の文法パターンを使った大学運営・国際交流の例文を5つ」と指示し、実務で使えるフレーズをストックする。</li>
+          <li>Speakアプリ：予習・復習（15分）—前日うまく言えなかったフレーズを確認。今日のレッスン概要に目を通しておく。</li>
+        </ul>
+      </div>
+
+      <div class="routine-card">
+        <div class="rc-head">
+          <span class="rc-icon">🗣️</span>
+          <span class="rc-title">声を出せる時間（アウトプット）</span>
+          <span class="rc-dur">30分</span>
+        </div>
+        <ul class="rc-items">
+          <li>サマー先生：なりきり音読（10分）—移動中にインプットしたパターン＋AI作成フレーズを声に出す。目の前に会話の相手がいる情景を思い浮かべ、感情を込めて発話する。</li>
+          <li>Speakアプリ：実践トレーニング（20分）—音声認識機能でカリキュラム＋AIロールプレイに挑戦。「間違えてもよいから、レスポンスを早くする」ことだけを意識する。</li>
+        </ul>
+      </div>
+
+      <div class="mindset-card">
+        <h3>💡 成功のマインドセット</h3>
+        <div class="mindset-item">
+          <span class="mi-mark">✔</span>
+          <span><strong>完璧主義を捨てる</strong> — 単語の羅列でも文法を間違えても、「意図が伝わる」ことを最優先に。</span>
+        </div>
+        <div class="mindset-item">
+          <span class="mi-mark">✔</span>
+          <span><strong>情景をイメージする</strong> — 日本語→英語の変換をやめ、頭に浮かんだ映像・感情に直接「型」を貼り付けるイメージで話す。</span>
+        </div>
+        <div class="mindset-item">
+          <span class="mi-mark">✔</span>
+          <span><strong>順番を守る</strong> — 「移動（準備）→ 声出し（実践）」の順で1日を終えると、消化不良が起きにくくなる。</span>
+        </div>
+        <div class="mindset-item">
+          <span class="mi-mark">✔</span>
+          <span><strong>週末のボーナス</strong> — Speakのフリートーク機能で平日ストックの「自分専用フレーズ」を会話にねじ込む練習をすると、実戦力が一気に跳ね上がる。</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALENDAR -->
+    <div class="view" id="view-calendar">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="st-streak">0</div>
+          <div class="stat-lbl">連続<br>日数</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="st-days">0</div>
+          <div class="stat-lbl">全完了<br>日数</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="st-rate">0%</div>
+          <div class="stat-lbl">達成率<br>（開始後）</div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="li"><div class="li-dot ld-0"></div>記録なし</div>
+        <div class="li"><div class="li-dot ld-p"></div>一部完了</div>
+        <div class="li"><div class="li-dot ld-f"></div>全完了</div>
+        <div class="li"><div class="li-dot ld-x"></div>範囲外</div>
+      </div>
+
+      <div id="cal-container"></div>
+    </div>
+
+  </main>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <button class="nb active" onclick="switchView('today')" id="nb-today">
+      <span class="nb-icon">✏️</span>今日
+    </button>
+    <button class="nb" onclick="switchView('method')" id="nb-method">
+      <span class="nb-icon">📖</span>学習法
+    </button>
+    <button class="nb" onclick="switchView('calendar')" id="nb-calendar">
+      <span class="nb-icon">📅</span>記録
+    </button>
+  </nav>
+</div>
+
+<script>
+/* ═══════════════════════════════════════
+   CONSTANTS
+═══════════════════════════════════════ */
+const START = new Date(2026, 4, 6);   // May 6 2026
+const END   = new Date(2026, 10, 5);  // Nov 5 2026
+const KEY   = 'ebt_v2';
+
+const TASKS = [
+  { id:'t1', sec:'train', label:'サマー先生：パターン理解＆リスニング', mins:30 },
+  { id:'t2', sec:'train', label:'自分専用フレーズ作成（AI活用）', mins:15 },
+  { id:'t3', sec:'train', label:'Speakアプリ：予習・復習', mins:15 },
+  { id:'t4', sec:'speak', label:'サマー先生：なりきり音読', mins:10 },
+  { id:'t5', sec:'speak', label:'Speakアプリ：実践トレーニング', mins:20 },
+];
+
+const PHASES = [
+  {
+    mo:'1ヶ月目', range:'5月6日〜6月4日',
+    title:'「型」のインストールと口慣らし',
+    goal:'英語の語順に対する違和感をなくし、口の筋肉を英語の発声に慣らす。',
+    pts:[
+      'サマー先生の音読：シチュエーション（映像）を思い浮かべながら音読。音読中は日本語を頭から完全に追い出す。',
+      'Speakアプリ：自分のレベルに合ったコースを受講。アプリのテンポに乗り、英語の「リズム」を体に染み込ませる。',
+    ]
+  },
+  {
+    mo:'2ヶ月目', range:'6月5日〜7月4日',
+    title:'瞬発力の強化と「型」の引き出し',
+    goal:'知っている「型」を、一瞬で引き出せるようにする。',
+    pts:[
+      'サマー先生の音読：1ヶ月目の復習を「日本語（または状況）→即座に英語で言えるか」テストしながら進める。1秒以上考え込むものは定着不足。',
+      'SpeakアプリのAIロールプレイ導入：完璧な文法ではなく、学んだ「型」を1会話で最低1つ使うことを裏目標に。',
+    ]
+  },
+  {
+    mo:'3ヶ月目', range:'7月5日〜8月3日',
+    title:'実践アウトプットと応用（パラフレーズ）',
+    goal:'実際の会話に近い環境で、言葉に詰まっても別の表現で乗り切る。',
+    pts:[
+      'サマー先生の音読：全パターン総復習＋実務・日常のキーワードに例文を書き換えて自分専用フレーズに昇華させる。',
+      'Speakアプリ：フリートーク中心に。言いたい言葉が出なくても直訳せず、知っている簡単な型で「言い換える（パラフレーズ）」訓練。',
+    ]
+  },
+];
+
+const JP_MONTHS = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+const JP_DAYS   = ['日','月','火','水','木','金','土'];
+
+/* ═══════════════════════════════════════
+   STORAGE
+═══════════════════════════════════════ */
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY) || '{}'); }
+  catch { return {}; }
+}
+function save(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
+function dk(date) { return date.toISOString().slice(0,10); }
+
+let db = load();
+
+/* ═══════════════════════════════════════
+   DATE HELPERS
+═══════════════════════════════════════ */
+function today() {
+  const d = new Date(); d.setHours(0,0,0,0); return d;
+}
+function daysSince(d) {
+  return Math.floor((d - START) / 86400000) + 1;
+}
+function phase(d) {
+  const n = daysSince(d);
+  if (n <= 0)  return { mo:'', range:'', title:'開始前', goal:'5月6日よりスタートします。', pts:[] };
+  if (n <= 30) return PHASES[0];
+  if (n <= 60) return PHASES[1];
+  if (n <= 90) return PHASES[2];
+  return { mo:'継続期', range:'', title:'定着・発展期', goal:'習得した「型」をさらに磨き、実際のコミュニケーションで自在に活用する。', pts:[] };
+}
+function getDone(date) {
+  const rec = db[dk(date)] || { tasks:{} };
+  return TASKS.filter(t => rec.tasks[t.id]).length;
+}
+function getStreak() {
+  let s = 0, d = new Date(today());
+  if (getDone(d) < TASKS.length) d.setDate(d.getDate()-1);
+  while (d >= START) {
+    if (getDone(d) === TASKS.length) { s++; d.setDate(d.getDate()-1); }
+    else break;
+  }
+  return s;
+}
+
+/* ═══════════════════════════════════════
+   RENDER TODAY
+═══════════════════════════════════════ */
+function renderToday() {
+  const T = today();
+  const n = daysSince(T);
+  const p = phase(T);
+  const rec = db[dk(T)] || { tasks:{} };
+
+  // Header
+  document.getElementById('hd-date').textContent =
+    `${T.getFullYear()}.${String(T.getMonth()+1).padStart(2,'0')}.${String(T.getDate()).padStart(2,'0')}`;
+  document.getElementById('day-badge').textContent =
+    n >= 1 ? `DAY ${n}` : 'START';
+  document.getElementById('today-date').textContent =
+    `${T.getFullYear()}年${JP_MONTHS[T.getMonth()]}${T.getDate()}日（${JP_DAYS[T.getDay()]}曜日）`;
+  document.getElementById('phase-name').textContent =
+    p.mo ? `${p.mo} — ${p.title}` : p.title;
+
+  // Ring
+  const done  = TASKS.filter(t => rec.tasks[t.id]).length;
+  const total = TASKS.length;
+  const pct   = Math.round(done/total*100);
+  const circ  = 2 * Math.PI * 44;
+  const fg = document.getElementById('ring-fg');
+  fg.style.strokeDashoffset = circ * (1 - done/total);
+  fg.classList.toggle('complete', done === total);
+  document.getElementById('ring-pct').textContent = pct + '%';
+  document.getElementById('ring-of').textContent  = `${done}/${total} 完了`;
+
+  const msgs = [
+    '今日もトレーニング開始！',
+    '素晴らしいスタートです。',
+    'いい調子です！続けて。',
+    'あと少し、もう一息！',
+    'ラスト1タスク！',
+    '🎉 今日も全完了！'
+  ];
+  document.getElementById('ring-msg').textContent = msgs[Math.min(done, msgs.length-1)];
+
+  // Tasks
+  ['train','speak'].forEach(sec => {
+    const el = document.getElementById(`${sec}-tasks`);
+    el.innerHTML = '';
+    TASKS.filter(t => t.sec === sec).forEach(task => {
+      const on = !!rec.tasks[task.id];
+      const row = document.createElement('div');
+      row.className = 'task-row';
+      row.innerHTML = `
+        <div class="check-circle${on?' on':''}"></div>
+        <span class="task-text${on?' done':''}">${task.label}</span>
+        <span class="task-mins">${task.mins}分</span>`;
+      row.addEventListener('click', () => toggleTask(task.id));
+      el.appendChild(row);
+    });
+  });
+
+  // Banner
+  document.getElementById('done-banner').classList.toggle('show', done===total);
+
+  // Streak
+  document.getElementById('streak-num').textContent = getStreak();
+}
+
+function toggleTask(id) {
+  const T  = today();
+  const dk2 = dk(T);
+  if (!db[dk2]) db[dk2] = { tasks:{} };
+  db[dk2].tasks[id] = !db[dk2].tasks[id];
+  save(db);
+  renderToday();
+}
+
+/* ═══════════════════════════════════════
+   RENDER METHOD
+═══════════════════════════════════════ */
+function renderMethod() {
+  const c = document.getElementById('phase-cards');
+  if (c.children.length) return; // already rendered
+  PHASES.forEach(p => {
+    const d = document.createElement('div');
+    d.className = 'phase-card';
+    d.innerHTML = `
+      <div class="pc-month">${p.mo}</div>
+      <div class="pc-title">${p.title}</div>
+      <div class="pc-period">📅 ${p.range}</div>
+      <div class="pc-goal">${p.goal}</div>
+      <ul class="pc-points">${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+    c.appendChild(d);
+  });
+}
+
+/* ═══════════════════════════════════════
+   RENDER CALENDAR
+═══════════════════════════════════════ */
+function renderCalendar() {
+  const T = today();
+  const streak = getStreak();
+
+  // Stats
+  let totalDays=0, fullDays=0;
+  { let d = new Date(START);
+    const lim = T < END ? T : END;
+    while (d <= lim) {
+      totalDays++;
+      if (getDone(d)===TASKS.length) fullDays++;
+      d.setDate(d.getDate()+1);
+    }
+  }
+  document.getElementById('st-streak').textContent = streak;
+  document.getElementById('st-days').textContent   = fullDays;
+  document.getElementById('st-rate').textContent   = totalDays
+    ? Math.round(fullDays/totalDays*100)+'%' : '0%';
+
+  // Calendar grid (always re-render for freshness)
+  const con = document.getElementById('cal-container');
+  con.innerHTML = '';
+
+  // May(4) through Nov(10) 2026
+  for (let mo = 4; mo <= 10; mo++) {
+    const wrap = document.createElement('div');
+    wrap.className = 'cal-month';
+    wrap.innerHTML = `<div class="cal-month-title">2026年 ${JP_MONTHS[mo]}</div>`;
+
+    const grid = document.createElement('div');
+    grid.className = 'cal-grid';
+
+    // DOW headers
+    JP_DAYS.forEach((lbl,i) => {
+      const h = document.createElement('div');
+      h.className = 'cal-dow' + (i===0?' sun':i===6?' sat':'');
+      h.textContent = lbl;
+      grid.appendChild(h);
+    });
+
+    // Empty pads
+    const first = new Date(2026, mo, 1);
+    for (let i=0; i<first.getDay(); i++) {
+      const e = document.createElement('div');
+      e.className = 'cal-cell empty';
+      grid.appendChild(e);
+    }
+
+    // Days
+    const last = new Date(2026, mo+1, 0).getDate();
+    for (let day=1; day<=last; day++) {
+      const cell = new Date(2026, mo, day);
+      cell.setHours(0,0,0,0);
+      const el = document.createElement('div');
+      const isToday = cell.getTime()===T.getTime();
+      const inRange = cell>=START && cell<=END;
+      const isFuture = cell>T;
+
+      if (!inRange) {
+        el.className = 'cal-cell out-range';
+        el.textContent = day;
+      } else if (isFuture) {
+        el.className = 'cal-cell future' + (isToday?' is-today':'');
+        el.textContent = day;
+      } else {
+        const done = getDone(cell);
+        let cls = 'cal-cell ';
+        cls += done===TASKS.length ? 'full' : done>0 ? 'partial' : 'no-rec';
+        if (isToday) cls += ' is-today';
+        el.className = cls;
+        el.textContent = day;
+      }
+
+      grid.appendChild(el);
+    }
+
+    wrap.appendChild(grid);
+    con.appendChild(wrap);
+  }
+}
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+const VIEWS = ['today','method','calendar'];
+function switchView(name) {
+  VIEWS.forEach(v => {
+    document.getElementById(`view-${v}`).classList.toggle('active', v===name);
+    document.getElementById(`nb-${v}`).classList.toggle('active', v===name);
+  });
+  if (name==='method')   renderMethod();
+  if (name==='calendar') renderCalendar();
+  document.querySelector('main').scrollTop = 0;
+}
+
+/* ═══════════════════════════════════════
+   INIT
+═══════════════════════════════════════ */
+renderMethod();
+renderToday();
+</script>
+</body>
+</html>
