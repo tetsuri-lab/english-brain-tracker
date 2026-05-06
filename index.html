@@ -5,30 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>英語脳 Training Log</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg:        #f5f2ee;
+      --bg:        #f4f6f8;
       --surface:   #ffffff;
-      --surface2:  #f0ece7;
-      --surface3:  #e8e3dc;
-      --gold:      #b8882a;
-      --gold-soft: rgba(184,136,42,0.10);
-      --gold-glow: rgba(184,136,42,0.28);
-      --cream:     #2c2620;
-      --cream-dim: #8a8278;
-      --green:     #3a9478;
+      --surface2:  #eef0f3;
+      --surface3:  #e2e5ea;
+      --accent:    #2563eb;
+      --accent-s:  rgba(37,99,235,0.10);
+      --accent-g:  rgba(37,99,235,0.25);
+      --ink:       #1a1d23;
+      --ink-dim:   #6b7280;
+      --green:     #059669;
+      --green-s:   rgba(5,150,105,0.12);
+      --amber:     #d97706;
+      --amber-s:   rgba(217,119,6,0.10);
       --border:    rgba(0,0,0,0.08);
-      --shadow:    0 4px 20px rgba(0,0,0,0.10);
-      --radius:    14px;
-      --ff-disp:   'Syne', sans-serif;
-      --ff-body:   'Noto Serif JP', serif;
+      --radius:    12px;
+      --ff-disp:   'Inter', sans-serif;
+      --ff-body:   'Noto Sans JP', sans-serif;
     }
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
     html { font-size:16px; }
     body {
       background: var(--bg);
-      color: var(--cream);
+      color: var(--ink);
       font-family: var(--ff-body);
       min-height: 100dvh;
       overflow-x: hidden;
@@ -37,11 +39,10 @@
     /* ─── APP SHELL ─── */
     .app {
       display: grid;
-      grid-template-rows: 60px 1fr 68px;
+      grid-template-rows: 58px 1fr 66px;
       height: 100dvh;
       max-width: 640px;
       margin: 0 auto;
-      position: relative;
     }
 
     /* ─── HEADER ─── */
@@ -49,447 +50,328 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 20px;
+      padding: 0 18px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      position: relative;
       z-index: 10;
     }
+    .hd-left { display:flex; flex-direction:column; gap:1px; }
     .hd-title {
       font-family: var(--ff-disp);
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      background: linear-gradient(135deg, var(--gold) 0%, #c8a040 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      font-size: 0.95rem; font-weight: 800;
+      letter-spacing: 0.02em; color: var(--accent);
     }
     .hd-sub {
-      font-size: 0.68rem;
-      color: var(--cream-dim);
-      font-family: var(--ff-disp);
-      letter-spacing: 0.04em;
+      font-size: 0.65rem; color: var(--ink-dim);
+      font-family: var(--ff-disp); letter-spacing: 0.02em;
     }
     .streak-pill {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(212,168,83,0.28);
-      border-radius: 999px;
-      padding: 5px 14px 5px 10px;
+      display: flex; align-items: center; gap: 4px;
+      background: var(--amber-s);
+      border: 1px solid rgba(217,119,6,0.22);
+      border-radius: 999px; padding: 5px 12px 5px 9px;
     }
-    .streak-fire { font-size: 1rem; }
-    .streak-num {
-      font-family: var(--ff-disp);
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
-    .streak-label {
-      font-size: 0.72rem;
-      color: var(--cream-dim);
-    }
+    .streak-fire { font-size: 0.95rem; }
+    .streak-num { font-family:var(--ff-disp); font-size:1rem; font-weight:800; color:var(--amber); }
+    .streak-label { font-size:0.68rem; color:var(--ink-dim); }
 
     /* ─── MAIN ─── */
-    main {
-      overflow-y: auto;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-    }
-    .view { display: none; padding: 24px 20px 36px; }
+    main { overflow-y: auto; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+    .view { display: none; padding: 20px 16px 32px; }
     .view.active { display: block; }
 
     /* ─── BOTTOM NAV ─── */
-    nav {
-      display: flex;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-    }
+    nav { display: flex; background: var(--surface); border-top: 1px solid var(--border); }
     .nb {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 8px 0;
-      background: none;
-      border: none;
-      color: var(--cream-dim);
-      font-family: var(--ff-body);
-      font-size: 0.72rem;
-      cursor: pointer;
-      transition: color 0.2s;
-      position: relative;
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2px; padding: 7px 0;
+      background: none; border: none;
+      color: var(--ink-dim); font-family: var(--ff-body);
+      font-size: 0.68rem; font-weight: 500;
+      cursor: pointer; transition: color 0.18s;
+      position: relative; -webkit-tap-highlight-color: transparent;
     }
-    .nb-icon { font-size: 1.25rem; line-height:1; transition: transform 0.2s; }
-    .nb.active { color: var(--gold); }
-    .nb.active .nb-icon { transform: translateY(-2px); filter: drop-shadow(0 0 6px var(--gold-glow)); }
+    .nb-icon { font-size: 1.15rem; line-height:1; transition: transform 0.18s; }
+    .nb.active { color: var(--accent); }
+    .nb.active .nb-icon { transform: translateY(-2px); }
     .nb.active::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 50%;
+      content: ''; position: absolute; bottom: 0; left: 50%;
       transform: translateX(-50%);
-      width: 28px; height: 2px;
-      background: var(--gold);
-      border-radius: 2px 2px 0 0;
+      width: 24px; height: 2px;
+      background: var(--accent); border-radius: 2px 2px 0 0;
     }
 
     /* ─── SECTION LABEL ─── */
     .sec-label {
-      font-family: var(--ff-disp);
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--cream-dim);
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
+      font-family: var(--ff-disp); font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.13em; text-transform: uppercase;
+      color: var(--ink-dim); padding-bottom: 9px;
+      border-bottom: 1px solid var(--border); margin-bottom: 16px;
     }
 
     /* ═══════════════════════════
        TODAY VIEW
     ═══════════════════════════ */
-    .today-header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
+    .today-header { text-align: center; margin-bottom: 20px; }
     .day-badge {
-      display: inline-block;
-      font-family: var(--ff-disp);
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      background: var(--gold-soft);
-      border: 1px solid rgba(212,168,83,0.25);
-      border-radius: 999px;
-      padding: 4px 14px;
-      margin-bottom: 10px;
+      display: inline-block; font-family: var(--ff-disp);
+      font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); background: var(--accent-s);
+      border: 1px solid rgba(37,99,235,0.2);
+      border-radius: 999px; padding: 3px 13px; margin-bottom: 8px;
     }
-    .today-date {
-      font-family: var(--ff-disp);
-      font-size: 0.82rem;
-      color: var(--cream-dim);
-      letter-spacing: 0.06em;
-      margin-bottom: 6px;
-    }
-    .phase-name {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--cream);
-    }
+    .today-date { font-family:var(--ff-disp); font-size:0.78rem; color:var(--ink-dim); margin-bottom:4px; }
+    .phase-name { font-size:0.85rem; font-weight:600; color:var(--ink); }
 
-    /* Progress ring */
+    /* Ring */
     .ring-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 20px 0 28px;
-      gap: 8px;
+      display: flex; flex-direction: column;
+      align-items: center; margin: 16px 0 22px; gap: 7px;
     }
-    .ring-outer { position: relative; width: 96px; height: 96px; }
+    .ring-outer { position:relative; width:92px; height:92px; }
     .ring-outer svg { transform: rotate(-90deg); }
-    .ring-bg   { fill:none; stroke:var(--surface3); stroke-width:7; }
-    .ring-fg   { fill:none; stroke:var(--gold); stroke-width:7; stroke-linecap:round;
-                 stroke-dasharray:276.46; stroke-dashoffset:276.46;
-                 transition:stroke-dashoffset .5s cubic-bezier(.4,0,.2,1); }
+    .ring-bg { fill:none; stroke:var(--surface3); stroke-width:7; }
+    .ring-fg {
+      fill:none; stroke:var(--accent); stroke-width:7; stroke-linecap:round;
+      stroke-dasharray:263.9; stroke-dashoffset:263.9;
+      transition: stroke-dashoffset .5s cubic-bezier(.4,0,.2,1);
+    }
     .ring-fg.complete { stroke: var(--green); }
     .ring-inner {
       position:absolute; inset:0;
-      display:flex; flex-direction:column;
-      align-items:center; justify-content:center;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
     }
-    .ring-pct {
-      font-family: var(--ff-disp);
-      font-size: 1.5rem;
-      font-weight: 800;
-      line-height: 1;
-      color: var(--cream);
-    }
-    .ring-of {
-      font-size: 0.6rem;
-      color: var(--cream-dim);
-      margin-top: 1px;
-    }
-    .ring-msg {
-      font-size: 0.78rem;
-      color: var(--cream-dim);
-      text-align: center;
-    }
+    .ring-pct { font-family:var(--ff-disp); font-size:1.45rem; font-weight:800; line-height:1; }
+    .ring-of  { font-size:0.58rem; color:var(--ink-dim); margin-top:2px; }
+    .ring-msg { font-size:0.75rem; color:var(--ink-dim); text-align:center; }
 
     /* Task cards */
     .task-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 18px 8px;
-      margin-bottom: 16px;
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:var(--radius); padding:16px 16px 6px; margin-bottom:14px;
     }
     .tc-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      display:flex; align-items:center; gap:9px;
+      margin-bottom:12px; padding-bottom:11px; border-bottom:1px solid var(--border);
     }
-    .tc-icon { font-size: 1.3rem; }
-    .tc-title { font-size: 0.9rem; font-weight: 600; flex:1; }
+    .tc-icon { font-size:1.2rem; }
+    .tc-title { font-size:0.87rem; font-weight:600; flex:1; }
     .tc-time {
-      font-family: var(--ff-disp);
-      font-size: 0.75rem;
-      color: var(--gold);
-      background: var(--gold-soft);
-      border-radius: 999px;
-      padding: 2px 10px;
+      font-family:var(--ff-disp); font-size:0.7rem;
+      color:var(--accent); background:var(--accent-s);
+      border-radius:999px; padding:2px 10px;
     }
-
-    /* Task row */
     .task-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 0;
-      cursor: pointer;
-      border-bottom: 1px solid var(--border);
-      transition: opacity 0.15s;
-      -webkit-tap-highlight-color: transparent;
+      display:flex; align-items:center; gap:11px;
+      padding:11px 0; cursor:pointer;
+      border-bottom:1px solid var(--border);
+      transition:opacity 0.12s; -webkit-tap-highlight-color:transparent;
     }
-    .task-row:last-child { border-bottom: none; }
-    .task-row:active { opacity: 0.65; }
-
+    .task-row:last-child { border-bottom:none; }
+    .task-row:active { opacity:0.6; }
     .check-circle {
-      flex-shrink: 0;
-      width: 26px; height: 26px;
-      border-radius: 50%;
-      border: 2px solid var(--cream-dim);
-      display: flex; align-items:center; justify-content:center;
-      transition: all 0.25s cubic-bezier(.4,0,.2,1);
+      flex-shrink:0; width:24px; height:24px;
+      border-radius:50%; border:2px solid var(--surface3);
+      display:flex; align-items:center; justify-content:center;
+      transition:all 0.22s cubic-bezier(.4,0,.2,1);
     }
-    .check-circle.on {
-      background: var(--gold);
-      border-color: var(--gold);
-      box-shadow: 0 0 14px var(--gold-glow);
-    }
-    .check-circle.on::after { content:'✓'; color:#fff; font-size:0.8rem; font-weight:800; }
+    .check-circle.on { background:var(--accent); border-color:var(--accent); box-shadow:0 0 10px var(--accent-g); }
+    .check-circle.on::after { content:'✓'; color:#fff; font-size:0.75rem; font-weight:700; }
+    .task-text { flex:1; font-size:0.84rem; line-height:1.45; transition:color 0.18s; }
+    .task-text.done { color:var(--ink-dim); text-decoration:line-through; }
+    .task-mins { font-family:var(--ff-disp); font-size:0.68rem; color:var(--ink-dim); white-space:nowrap; }
 
-    .task-text { flex:1; font-size:0.87rem; line-height:1.45; transition:color 0.2s; }
-    .task-text.done { color: var(--cream-dim); text-decoration: line-through; }
-    .task-mins { font-family:var(--ff-disp); font-size:0.7rem; color:var(--cream-dim); white-space:nowrap; }
-
-    /* Complete banner */
     .done-banner {
-      display: none;
-      background: linear-gradient(135deg,
-        rgba(58,148,120,0.10) 0%,
-        rgba(184,136,42,0.08) 100%);
-      border: 1px solid rgba(58,148,120,0.3);
-      border-radius: var(--radius);
-      padding: 18px;
-      text-align: center;
-      margin-top: 4px;
+      display:none; background:var(--green-s);
+      border:1px solid rgba(5,150,105,0.25);
+      border-radius:var(--radius); padding:16px; text-align:center; margin-top:2px;
     }
-    .done-banner.show { display: block; }
-    .done-banner .emoji { font-size: 1.5rem; margin-bottom: 6px; }
-    .done-banner p { font-size: 0.88rem; line-height: 1.6; }
-    .done-banner strong { color: var(--gold); }
+    .done-banner.show { display:block; }
+    .done-banner .emoji { font-size:1.4rem; margin-bottom:5px; }
+    .done-banner p { font-size:0.85rem; line-height:1.6; }
+    .done-banner strong { color:var(--green); }
+
+    /* ═══════════════════════════
+       PHRASE VIEW
+    ═══════════════════════════ */
+    .ph-add-card {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:var(--radius); padding:16px; margin-bottom:16px;
+    }
+    .ph-add-card h3 { font-size:0.85rem; font-weight:700; margin-bottom:13px; color:var(--ink); }
+    .ph-field { margin-bottom:11px; }
+    .ph-field label {
+      display:block; font-size:0.67rem; font-weight:600;
+      letter-spacing:0.06em; text-transform:uppercase;
+      color:var(--ink-dim); margin-bottom:5px;
+    }
+    .ph-field input, .ph-field textarea {
+      width:100%; padding:9px 12px;
+      background:var(--bg); border:1px solid var(--border);
+      border-radius:8px; font-family:var(--ff-body); font-size:0.83rem;
+      color:var(--ink); outline:none;
+      transition:border-color 0.18s, box-shadow 0.18s;
+    }
+    .ph-field input:focus, .ph-field textarea:focus {
+      border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-s);
+    }
+    .ph-field textarea { resize:vertical; min-height:70px; line-height:1.55; }
+    .ph-add-btn {
+      width:100%; padding:10px;
+      background:var(--accent); color:#fff;
+      border:none; border-radius:8px;
+      font-family:var(--ff-body); font-size:0.85rem; font-weight:700;
+      cursor:pointer; transition:opacity 0.15s;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .ph-add-btn:active { opacity:0.8; }
+
+    .ph-search-wrap { position:relative; margin-bottom:12px; }
+    .ph-search-wrap input {
+      width:100%; padding:9px 12px 9px 36px;
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:8px; font-family:var(--ff-body); font-size:0.83rem;
+      color:var(--ink); outline:none;
+    }
+    .ph-search-wrap input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-s); }
+    .ph-search-icon {
+      position:absolute; left:11px; top:50%;
+      transform:translateY(-50%); font-size:1rem; pointer-events:none;
+    }
+    .ph-count { font-size:0.72rem; color:var(--ink-dim); margin-bottom:10px; }
+
+    .ph-empty {
+      text-align:center; padding:40px 20px;
+      color:var(--ink-dim); font-size:0.83rem; line-height:1.7;
+    }
+    .ph-empty .em-icon { font-size:2rem; margin-bottom:10px; display:block; }
+
+    .ph-list { display:flex; flex-direction:column; gap:10px; }
+    .ph-card {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:var(--radius); padding:14px 40px 12px 14px;
+      position:relative;
+    }
+    .ph-card-top { display:flex; align-items:center; gap:8px; margin-bottom:7px; flex-wrap:wrap; }
+    .ph-pattern-tag {
+      font-family:var(--ff-disp); font-size:0.62rem; font-weight:700;
+      letter-spacing:0.05em;
+      background:var(--accent-s); color:var(--accent);
+      border-radius:999px; padding:2px 10px; white-space:nowrap;
+    }
+    .ph-date { font-family:var(--ff-disp); font-size:0.62rem; color:var(--ink-dim); margin-left:auto; white-space:nowrap; }
+    .ph-phrase { font-size:0.92rem; font-weight:600; color:var(--ink); line-height:1.55; margin-bottom:5px; }
+    .ph-memo { font-size:0.78rem; color:var(--ink-dim); line-height:1.55; }
+    .ph-del {
+      position:absolute; top:10px; right:12px;
+      background:none; border:none; cursor:pointer;
+      color:var(--ink-dim); font-size:1rem; padding:2px 4px;
+      border-radius:4px; transition:color 0.15s, background 0.15s;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .ph-del:active { color:#dc2626; background:rgba(220,38,38,0.08); }
 
     /* ═══════════════════════════
        METHOD VIEW
     ═══════════════════════════ */
     .phase-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--gold);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 14px;
+      background:var(--surface); border:1px solid var(--border);
+      border-left:3px solid var(--accent);
+      border-radius:var(--radius); padding:18px; margin-bottom:12px;
     }
-    .pc-month {
-      font-family: var(--ff-disp);
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-    .pc-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
-    .pc-period { font-size: 0.75rem; color: var(--cream-dim); margin-bottom: 10px; }
-    .pc-goal {
-      font-size: 0.85rem;
-      color: var(--cream);
-      line-height: 1.6;
-      margin-bottom: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
+    .pc-month { font-family:var(--ff-disp); font-size:0.62rem; font-weight:700; letter-spacing:0.13em; text-transform:uppercase; color:var(--accent); margin-bottom:3px; }
+    .pc-title { font-size:0.95rem; font-weight:700; margin-bottom:3px; }
+    .pc-period { font-size:0.72rem; color:var(--ink-dim); margin-bottom:9px; }
+    .pc-goal { font-size:0.82rem; color:var(--ink); line-height:1.65; margin-bottom:9px; padding-bottom:9px; border-bottom:1px solid var(--border); }
     .pc-points { list-style:none; }
     .pc-points li {
-      display: flex; gap: 8px;
-      font-size: 0.82rem;
-      color: var(--cream-dim);
-      line-height: 1.6;
-      padding: 5px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.03);
+      display:flex; gap:7px; font-size:0.8rem; color:var(--ink-dim);
+      line-height:1.6; padding:5px 0; border-bottom:1px solid rgba(0,0,0,0.03);
     }
     .pc-points li:last-child { border-bottom:none; }
-    .pc-points li::before { content:'▸'; color:var(--gold); flex-shrink:0; margin-top:1px; }
+    .pc-points li::before { content:'▸'; color:var(--accent); flex-shrink:0; margin-top:1px; }
 
     .routine-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 14px;
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:var(--radius); padding:18px; margin-bottom:12px;
     }
     .rc-head {
-      display: flex; align-items:center; gap:10px;
-      margin-bottom: 14px; padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      display:flex; align-items:center; gap:9px;
+      margin-bottom:12px; padding-bottom:11px; border-bottom:1px solid var(--border);
     }
-    .rc-icon { font-size: 1.3rem; }
-    .rc-title { font-size: 0.92rem; font-weight: 600; flex:1; }
-    .rc-dur {
-      font-family: var(--ff-disp);
-      font-size: 0.72rem;
-      color: var(--cream-dim);
-      background: var(--surface2);
-      border-radius: 999px;
-      padding: 3px 12px;
-    }
+    .rc-icon { font-size:1.2rem; }
+    .rc-title { font-size:0.88rem; font-weight:600; flex:1; }
+    .rc-dur { font-family:var(--ff-disp); font-size:0.7rem; color:var(--ink-dim); background:var(--surface2); border-radius:999px; padding:2px 10px; }
     .rc-items { list-style:none; }
     .rc-items li {
-      display: flex; gap: 8px;
-      font-size: 0.83rem;
-      line-height: 1.65;
-      color: var(--cream-dim);
-      padding: 9px 0;
-      border-bottom: 1px solid var(--border);
+      display:flex; gap:7px; font-size:0.8rem; line-height:1.65; color:var(--ink-dim);
+      padding:8px 0; border-bottom:1px solid var(--border);
     }
     .rc-items li:last-child { border-bottom:none; }
-    .rc-items li::before { content:'▸'; color:var(--gold); flex-shrink:0; margin-top:2px; }
+    .rc-items li::before { content:'▸'; color:var(--accent); flex-shrink:0; margin-top:2px; }
 
     .mindset-card {
-      background: linear-gradient(135deg, rgba(184,136,42,0.07) 0%, rgba(58,148,120,0.05) 100%);
-      border: 1px solid rgba(184,136,42,0.18);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-top: 4px;
+      background:var(--amber-s); border:1px solid rgba(217,119,6,0.18);
+      border-radius:var(--radius); padding:18px; margin-top:2px;
     }
-    .mindset-card h3 { font-size:0.9rem; color:var(--gold); margin-bottom:12px; font-weight:600; }
+    .mindset-card h3 { font-size:0.87rem; color:var(--amber); margin-bottom:11px; font-weight:700; }
     .mindset-item {
-      display: flex; gap: 10px;
-      font-size: 0.83rem;
-      line-height: 1.65;
-      color: var(--cream-dim);
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
+      display:flex; gap:9px; font-size:0.8rem; line-height:1.65; color:var(--ink-dim);
+      padding:5px 0; border-bottom:1px solid rgba(0,0,0,0.04);
     }
     .mindset-item:last-child { border-bottom:none; padding-bottom:0; }
     .mindset-item .mi-mark { color:var(--green); flex-shrink:0; }
-    .mindset-item strong { color:var(--cream); }
+    .mindset-item strong { color:var(--ink); }
 
     /* ═══════════════════════════
        CALENDAR VIEW
     ═══════════════════════════ */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 10px;
-      margin-bottom: 24px;
-    }
+    .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-bottom:20px; }
     .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 10px;
-      text-align: center;
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:var(--radius); padding:14px 8px; text-align:center;
     }
-    .stat-val {
-      font-family: var(--ff-disp);
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--gold);
-      line-height: 1;
-    }
-    .stat-lbl { font-size:0.7rem; color:var(--cream-dim); margin-top:5px; line-height:1.35; }
+    .stat-val { font-family:var(--ff-disp); font-size:1.9rem; font-weight:800; color:var(--accent); line-height:1; }
+    .stat-lbl { font-size:0.67rem; color:var(--ink-dim); margin-top:4px; line-height:1.35; }
 
-    .legend {
-      display: flex; gap:16px; flex-wrap:wrap;
-      margin-bottom: 20px;
-    }
-    .li { display:flex; align-items:center; gap:6px; font-size:0.72rem; color:var(--cream-dim); }
-    .li-dot { width:12px; height:12px; border-radius:3px; flex-shrink:0; }
+    .legend { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
+    .li { display:flex; align-items:center; gap:5px; font-size:0.7rem; color:var(--ink-dim); }
+    .li-dot { width:11px; height:11px; border-radius:3px; flex-shrink:0; }
     .ld-0 { background:var(--surface); border:1px solid var(--border); }
-    .ld-p { background:rgba(184,136,42,0.28); }
-    .ld-f { background:var(--gold); }
-    .ld-x { background:var(--surface2); opacity:0.6; border:1px solid var(--border); }
+    .ld-p { background:rgba(37,99,235,0.25); }
+    .ld-f { background:var(--accent); }
+    .ld-x { background:var(--surface2); }
 
-    .cal-month { margin-bottom: 28px; }
-    .cal-month-title {
-      font-family: var(--ff-disp);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--cream-dim);
-      margin-bottom: 10px;
-    }
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7,1fr);
-      gap: 3px;
-    }
-    .cal-dow {
-      text-align: center;
-      font-family: var(--ff-disp);
-      font-size: 0.6rem;
-      color: var(--cream-dim);
-      padding-bottom: 5px;
-    }
-    .cal-dow.sun { color: #c87070; }
-    .cal-dow.sat { color: #7090c8; }
-
+    .cal-month { margin-bottom:24px; }
+    .cal-month-title { font-family:var(--ff-disp); font-size:0.75rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-dim); margin-bottom:9px; }
+    .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; }
+    .cal-dow { text-align:center; font-family:var(--ff-disp); font-size:0.58rem; color:var(--ink-dim); padding-bottom:4px; }
+    .cal-dow.sun { color:#e53e3e; }
+    .cal-dow.sat { color:#3182ce; }
     .cal-cell {
-      aspect-ratio: 1;
-      border-radius: 7px;
-      display: flex; align-items:center; justify-content:center;
-      font-family: var(--ff-disp);
-      font-size: 0.68rem;
-      font-weight: 500;
-      transition: transform 0.1s, box-shadow 0.1s;
-      position: relative;
+      aspect-ratio:1; border-radius:6px;
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--ff-disp); font-size:0.66rem; font-weight:500;
+      transition:transform 0.1s;
     }
-    .cal-cell.empty { }
     .cal-cell.out-range { color:rgba(0,0,0,0.18); }
-    .cal-cell.future   { color:rgba(0,0,0,0.28); }
-    .cal-cell.no-rec   { background:var(--surface); color:var(--cream); border:1px solid var(--border); }
-    .cal-cell.partial  { background:rgba(184,136,42,0.22); color:var(--gold); }
-    .cal-cell.full     { background:var(--gold); color:#fff; font-weight:700;
-                         box-shadow:0 2px 8px var(--gold-glow); }
-    .cal-cell.is-today { outline:2px solid var(--gold); outline-offset:1px; }
-    .cal-cell.full.is-today { outline-color: var(--green); }
-    .cal-cell:not(.empty):not(.out-range):not(.future):active {
-      transform: scale(0.88);
-    }
-
-    @media (max-width: 380px) {
-      .cal-cell { font-size:0.6rem; border-radius:5px; }
-    }
+    .cal-cell.future    { color:rgba(0,0,0,0.28); }
+    .cal-cell.no-rec    { background:var(--surface); color:var(--ink); border:1px solid var(--border); }
+    .cal-cell.partial   { background:rgba(37,99,235,0.2); color:var(--accent); }
+    .cal-cell.full      { background:var(--accent); color:#fff; font-weight:700; box-shadow:0 2px 7px var(--accent-g); }
+    .cal-cell.is-today  { outline:2px solid var(--accent); outline-offset:1px; }
+    .cal-cell.full.is-today { outline-color:var(--green); }
+    .cal-cell:not(.empty):not(.out-range):not(.future):active { transform:scale(0.86); }
   </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- ── HEADER ── -->
+  <!-- HEADER -->
   <header>
-    <div>
+    <div class="hd-left">
       <div class="hd-title">英語脳 Training Log</div>
       <div class="hd-sub" id="hd-date">2026.05.06</div>
     </div>
@@ -500,7 +382,7 @@
     </div>
   </header>
 
-  <!-- ── MAIN ── -->
+  <!-- MAIN -->
   <main>
 
     <!-- TODAY -->
@@ -510,13 +392,11 @@
         <div class="today-date" id="today-date"></div>
         <div class="phase-name" id="phase-name"></div>
       </div>
-
-      <!-- Progress ring -->
       <div class="ring-wrap">
         <div class="ring-outer">
-          <svg width="96" height="96" viewBox="0 0 96 96">
-            <circle class="ring-bg" cx="48" cy="48" r="44"/>
-            <circle class="ring-fg" id="ring-fg" cx="48" cy="48" r="44"/>
+          <svg width="92" height="92" viewBox="0 0 92 92">
+            <circle class="ring-bg" cx="46" cy="46" r="42"/>
+            <circle class="ring-fg" id="ring-fg" cx="46" cy="46" r="42"/>
           </svg>
           <div class="ring-inner">
             <div class="ring-pct" id="ring-pct">0%</div>
@@ -525,8 +405,6 @@
         </div>
         <div class="ring-msg" id="ring-msg">今日もトレーニング開始！</div>
       </div>
-
-      <!-- 移動時間タスク -->
       <div class="task-card">
         <div class="tc-header">
           <span class="tc-icon">🚃</span>
@@ -535,8 +413,6 @@
         </div>
         <div id="train-tasks"></div>
       </div>
-
-      <!-- 声出しタスク -->
       <div class="task-card">
         <div class="tc-header">
           <span class="tc-icon">🗣️</span>
@@ -545,21 +421,46 @@
         </div>
         <div id="speak-tasks"></div>
       </div>
-
-      <!-- 完了バナー -->
       <div class="done-banner" id="done-banner">
         <div class="emoji">🎉</div>
         <p>今日のトレーニング<strong>完了</strong>！<br>英語脳回路が着実に育っています。</p>
       </div>
     </div>
 
+    <!-- PHRASE -->
+    <div class="view" id="view-phrase">
+      <div class="ph-add-card">
+        <h3>＋ フレーズを追加</h3>
+        <div class="ph-field">
+          <label>パターン（サマー先生の番号・タイトルなど）</label>
+          <input type="text" id="ph-pattern" placeholder="例：Pattern 12「〜したことがある」" maxlength="60">
+        </div>
+        <div class="ph-field">
+          <label>英語フレーズ</label>
+          <textarea id="ph-phrase" placeholder="例：I have attended several international conferences on educational reform." maxlength="400"></textarea>
+        </div>
+        <div class="ph-field">
+          <label>メモ（使う場面・ポイントなど）</label>
+          <input type="text" id="ph-memo" placeholder="例：国際会議や学外発表の場面で使う" maxlength="100">
+        </div>
+        <button class="ph-add-btn" onclick="addPhrase()">保存する</button>
+      </div>
+
+      <div class="sec-label">保存済みフレーズ</div>
+
+      <div class="ph-search-wrap">
+        <span class="ph-search-icon">🔍</span>
+        <input type="text" id="ph-search" placeholder="キーワードで絞り込む…" oninput="renderPhrases()">
+      </div>
+      <div id="ph-count" class="ph-count"></div>
+      <div id="ph-list"></div>
+    </div>
+
     <!-- METHOD -->
     <div class="view" id="view-method">
       <div class="sec-label">3ヶ月 ロードマップ</div>
       <div id="phase-cards"></div>
-
-      <div class="sec-label" style="margin-top:28px">1日のルーティン</div>
-
+      <div class="sec-label" style="margin-top:24px">1日のルーティン</div>
       <div class="routine-card">
         <div class="rc-head">
           <span class="rc-icon">🚃</span>
@@ -567,12 +468,11 @@
           <span class="rc-dur">60分</span>
         </div>
         <ul class="rc-items">
-          <li>サマー先生のパターン理解＆リスニング（30分）—テキストで意味を理解。イヤホンで音声を繰り返し聴き、「サイレント・シャドーイング」（口の動きだけ真似る）で後の発声をスムーズにする。</li>
-          <li>自分専用フレーズ作成（15分）—ClaudeなどのAIに「○○の文法パターンを使った大学運営・国際交流の例文を5つ」と指示し、実務で使えるフレーズをストックする。</li>
-          <li>Speakアプリ：予習・復習（15分）—前日うまく言えなかったフレーズを確認。今日のレッスン概要に目を通しておく。</li>
+          <li>サマー先生のパターン理解＆リスニング（30分）— テキストで意味を理解。イヤホンで音声を繰り返し聴き、サイレント・シャドーイング（口の動きだけ真似る）で後の発声をスムーズにする。</li>
+          <li>自分専用フレーズ作成（15分）— ClaudeなどのAIに「○○の文法パターンを使った大学運営・国際交流の例文を5つ」と指示し、作ったフレーズを「📝フレーズ」タブに保存する。</li>
+          <li>Speakアプリ：予習・復習（15分）— 前日うまく言えなかったフレーズを確認。今日のレッスン概要に目を通しておく。</li>
         </ul>
       </div>
-
       <div class="routine-card">
         <div class="rc-head">
           <span class="rc-icon">🗣️</span>
@@ -580,65 +480,44 @@
           <span class="rc-dur">30分</span>
         </div>
         <ul class="rc-items">
-          <li>サマー先生：なりきり音読（10分）—移動中にインプットしたパターン＋AI作成フレーズを声に出す。目の前に会話の相手がいる情景を思い浮かべ、感情を込めて発話する。</li>
-          <li>Speakアプリ：実践トレーニング（20分）—音声認識機能でカリキュラム＋AIロールプレイに挑戦。「間違えてもよいから、レスポンスを早くする」ことだけを意識する。</li>
+          <li>サマー先生：なりきり音読（10分）— 移動中にインプットしたパターン＋保存フレーズを声に出す。目の前に会話の相手がいる情景を思い浮かべ、感情を込めて発話する。</li>
+          <li>Speakアプリ：実践トレーニング（20分）— 音声認識機能でカリキュラム＋AIロールプレイに挑戦。「間違えてもよいから、レスポンスを早くする」ことだけを意識する。</li>
         </ul>
       </div>
-
       <div class="mindset-card">
         <h3>💡 成功のマインドセット</h3>
-        <div class="mindset-item">
-          <span class="mi-mark">✔</span>
-          <span><strong>完璧主義を捨てる</strong> — 単語の羅列でも文法を間違えても、「意図が伝わる」ことを最優先に。</span>
-        </div>
-        <div class="mindset-item">
-          <span class="mi-mark">✔</span>
-          <span><strong>情景をイメージする</strong> — 日本語→英語の変換をやめ、頭に浮かんだ映像・感情に直接「型」を貼り付けるイメージで話す。</span>
-        </div>
-        <div class="mindset-item">
-          <span class="mi-mark">✔</span>
-          <span><strong>順番を守る</strong> — 「移動（準備）→ 声出し（実践）」の順で1日を終えると、消化不良が起きにくくなる。</span>
-        </div>
-        <div class="mindset-item">
-          <span class="mi-mark">✔</span>
-          <span><strong>週末のボーナス</strong> — Speakのフリートーク機能で平日ストックの「自分専用フレーズ」を会話にねじ込む練習をすると、実戦力が一気に跳ね上がる。</span>
-        </div>
+        <div class="mindset-item"><span class="mi-mark">✔</span><span><strong>完璧主義を捨てる</strong> — 単語の羅列でも文法を間違えても、「意図が伝わる」ことを最優先に。</span></div>
+        <div class="mindset-item"><span class="mi-mark">✔</span><span><strong>情景をイメージする</strong> — 日本語→英語の変換をやめ、頭に浮かんだ映像・感情に直接「型」を貼り付けるイメージで話す。</span></div>
+        <div class="mindset-item"><span class="mi-mark">✔</span><span><strong>順番を守る</strong> — 「移動（準備）→ 声出し（実践）」の順で1日を終えると、消化不良が起きにくくなる。</span></div>
+        <div class="mindset-item"><span class="mi-mark">✔</span><span><strong>週末のボーナス</strong> — Speakのフリートーク機能で平日ストックのフレーズを会話にねじ込む練習をすると、実戦力が一気に跳ね上がる。</span></div>
       </div>
     </div>
 
     <!-- CALENDAR -->
     <div class="view" id="view-calendar">
       <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-val" id="st-streak">0</div>
-          <div class="stat-lbl">連続<br>日数</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" id="st-days">0</div>
-          <div class="stat-lbl">全完了<br>日数</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" id="st-rate">0%</div>
-          <div class="stat-lbl">達成率<br>（開始後）</div>
-        </div>
+        <div class="stat-box"><div class="stat-val" id="st-streak">0</div><div class="stat-lbl">連続<br>日数</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-days">0</div><div class="stat-lbl">全完了<br>日数</div></div>
+        <div class="stat-box"><div class="stat-val" id="st-rate">0%</div><div class="stat-lbl">達成率<br>（開始後）</div></div>
       </div>
-
       <div class="legend">
         <div class="li"><div class="li-dot ld-0"></div>記録なし</div>
         <div class="li"><div class="li-dot ld-p"></div>一部完了</div>
         <div class="li"><div class="li-dot ld-f"></div>全完了</div>
         <div class="li"><div class="li-dot ld-x"></div>範囲外</div>
       </div>
-
       <div id="cal-container"></div>
     </div>
 
   </main>
 
-  <!-- ── NAV ── -->
+  <!-- NAV -->
   <nav>
     <button class="nb active" onclick="switchView('today')" id="nb-today">
       <span class="nb-icon">✏️</span>今日
+    </button>
+    <button class="nb" onclick="switchView('phrase')" id="nb-phrase">
+      <span class="nb-icon">📝</span>フレーズ
     </button>
     <button class="nb" onclick="switchView('method')" id="nb-method">
       <span class="nb-icon">📖</span>学習法
@@ -650,12 +529,9 @@
 </div>
 
 <script>
-/* ═══════════════════════════════════════
-   CONSTANTS
-═══════════════════════════════════════ */
-const START = new Date(2026, 4, 6);   // May 6 2026
-const END   = new Date(2026, 10, 5);  // Nov 5 2026
-const KEY   = 'ebt_v2';
+const START = new Date(2026, 4, 6);
+const END   = new Date(2026, 10, 5);
+const KEY   = 'ebt_v3';
 
 const TASKS = [
   { id:'t1', sec:'train', label:'サマー先生：パターン理解＆リスニング', mins:30 },
@@ -666,274 +542,195 @@ const TASKS = [
 ];
 
 const PHASES = [
-  {
-    mo:'1ヶ月目', range:'5月6日〜6月4日',
-    title:'「型」のインストールと口慣らし',
+  { mo:'1ヶ月目', range:'5月6日〜6月4日', title:'「型」のインストールと口慣らし',
     goal:'英語の語順に対する違和感をなくし、口の筋肉を英語の発声に慣らす。',
-    pts:[
-      'サマー先生の音読：シチュエーション（映像）を思い浮かべながら音読。音読中は日本語を頭から完全に追い出す。',
-      'Speakアプリ：自分のレベルに合ったコースを受講。アプリのテンポに乗り、英語の「リズム」を体に染み込ませる。',
-    ]
-  },
-  {
-    mo:'2ヶ月目', range:'6月5日〜7月4日',
-    title:'瞬発力の強化と「型」の引き出し',
+    pts:['サマー先生の音読：シチュエーション（映像）を思い浮かべながら音読。音読中は日本語を頭から完全に追い出す。','Speakアプリ：自分のレベルに合ったコースを受講。アプリのテンポに乗り、英語の「リズム」を体に染み込ませる。'] },
+  { mo:'2ヶ月目', range:'6月5日〜7月4日', title:'瞬発力の強化と「型」の引き出し',
     goal:'知っている「型」を、一瞬で引き出せるようにする。',
-    pts:[
-      'サマー先生の音読：1ヶ月目の復習を「日本語（または状況）→即座に英語で言えるか」テストしながら進める。1秒以上考え込むものは定着不足。',
-      'SpeakアプリのAIロールプレイ導入：完璧な文法ではなく、学んだ「型」を1会話で最低1つ使うことを裏目標に。',
-    ]
-  },
-  {
-    mo:'3ヶ月目', range:'7月5日〜8月3日',
-    title:'実践アウトプットと応用（パラフレーズ）',
+    pts:['サマー先生の音読：1ヶ月目の復習を「日本語（または状況）→即座に英語で言えるか」テストしながら進める。1秒以上考え込むものは定着不足。','SpeakアプリのAIロールプレイ導入：完璧な文法ではなく、学んだ「型」を1会話で最低1つ使うことを裏目標に。'] },
+  { mo:'3ヶ月目', range:'7月5日〜8月3日', title:'実践アウトプットと応用（パラフレーズ）',
     goal:'実際の会話に近い環境で、言葉に詰まっても別の表現で乗り切る。',
-    pts:[
-      'サマー先生の音読：全パターン総復習＋実務・日常のキーワードに例文を書き換えて自分専用フレーズに昇華させる。',
-      'Speakアプリ：フリートーク中心に。言いたい言葉が出なくても直訳せず、知っている簡単な型で「言い換える（パラフレーズ）」訓練。',
-    ]
-  },
+    pts:['サマー先生の音読：全パターン総復習＋実務・日常のキーワードに例文を書き換えて自分専用フレーズに昇華させる。','Speakアプリ：フリートーク中心に。言いたい言葉が出なくても直訳せず、知っている簡単な型で「言い換える（パラフレーズ）」訓練。'] },
 ];
 
 const JP_MONTHS = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
 const JP_DAYS   = ['日','月','火','水','木','金','土'];
 
-/* ═══════════════════════════════════════
-   STORAGE
-═══════════════════════════════════════ */
-function load() {
-  try { return JSON.parse(localStorage.getItem(KEY) || '{}'); }
-  catch { return {}; }
-}
+function load() { try { return JSON.parse(localStorage.getItem(KEY)||'{}'); } catch { return {}; } }
 function save(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
 function dk(date) { return date.toISOString().slice(0,10); }
 
 let db = load();
+if (!db.phrases) db.phrases = [];
 
-/* ═══════════════════════════════════════
-   DATE HELPERS
-═══════════════════════════════════════ */
-function today() {
-  const d = new Date(); d.setHours(0,0,0,0); return d;
-}
-function daysSince(d) {
-  return Math.floor((d - START) / 86400000) + 1;
-}
+function today() { const d=new Date(); d.setHours(0,0,0,0); return d; }
+function daysSince(d) { return Math.floor((d-START)/86400000)+1; }
 function phase(d) {
-  const n = daysSince(d);
-  if (n <= 0)  return { mo:'', range:'', title:'開始前', goal:'5月6日よりスタートします。', pts:[] };
-  if (n <= 30) return PHASES[0];
-  if (n <= 60) return PHASES[1];
-  if (n <= 90) return PHASES[2];
-  return { mo:'継続期', range:'', title:'定着・発展期', goal:'習得した「型」をさらに磨き、実際のコミュニケーションで自在に活用する。', pts:[] };
+  const n=daysSince(d);
+  if(n<=0)  return {mo:'',range:'',title:'開始前',goal:'5月6日よりスタートします。',pts:[]};
+  if(n<=30) return PHASES[0];
+  if(n<=60) return PHASES[1];
+  if(n<=90) return PHASES[2];
+  return {mo:'継続期',range:'',title:'定着・発展期',goal:'習得した「型」をさらに磨き、実際のコミュニケーションで自在に活用する。',pts:[]};
 }
 function getDone(date) {
-  const rec = db[dk(date)] || { tasks:{} };
-  return TASKS.filter(t => rec.tasks[t.id]).length;
+  const rec=db[dk(date)]||{tasks:{}};
+  return TASKS.filter(t=>rec.tasks[t.id]).length;
 }
 function getStreak() {
-  let s = 0, d = new Date(today());
-  if (getDone(d) < TASKS.length) d.setDate(d.getDate()-1);
-  while (d >= START) {
-    if (getDone(d) === TASKS.length) { s++; d.setDate(d.getDate()-1); }
-    else break;
-  }
+  let s=0, d=new Date(today());
+  if(getDone(d)<TASKS.length) d.setDate(d.getDate()-1);
+  while(d>=START){ if(getDone(d)===TASKS.length){s++;d.setDate(d.getDate()-1);}else break; }
   return s;
 }
 
-/* ═══════════════════════════════════════
-   RENDER TODAY
-═══════════════════════════════════════ */
+/* TODAY */
 function renderToday() {
-  const T = today();
-  const n = daysSince(T);
-  const p = phase(T);
-  const rec = db[dk(T)] || { tasks:{} };
+  const T=today(), n=daysSince(T), p=phase(T), rec=db[dk(T)]||{tasks:{}};
+  document.getElementById('hd-date').textContent=`${T.getFullYear()}.${String(T.getMonth()+1).padStart(2,'0')}.${String(T.getDate()).padStart(2,'0')}`;
+  document.getElementById('day-badge').textContent=n>=1?`DAY ${n}`:'START';
+  document.getElementById('today-date').textContent=`${T.getFullYear()}年${JP_MONTHS[T.getMonth()]}${T.getDate()}日（${JP_DAYS[T.getDay()]}曜日）`;
+  document.getElementById('phase-name').textContent=p.mo?`${p.mo} — ${p.title}`:p.title;
 
-  // Header
-  document.getElementById('hd-date').textContent =
-    `${T.getFullYear()}.${String(T.getMonth()+1).padStart(2,'0')}.${String(T.getDate()).padStart(2,'0')}`;
-  document.getElementById('day-badge').textContent =
-    n >= 1 ? `DAY ${n}` : 'START';
-  document.getElementById('today-date').textContent =
-    `${T.getFullYear()}年${JP_MONTHS[T.getMonth()]}${T.getDate()}日（${JP_DAYS[T.getDay()]}曜日）`;
-  document.getElementById('phase-name').textContent =
-    p.mo ? `${p.mo} — ${p.title}` : p.title;
+  const done=TASKS.filter(t=>rec.tasks[t.id]).length, total=TASKS.length;
+  const circ=2*Math.PI*42;
+  const fg=document.getElementById('ring-fg');
+  fg.style.strokeDasharray=circ;
+  fg.style.strokeDashoffset=circ*(1-done/total);
+  fg.classList.toggle('complete',done===total);
+  document.getElementById('ring-pct').textContent=Math.round(done/total*100)+'%';
+  document.getElementById('ring-of').textContent=`${done}/${total} 完了`;
+  const msgs=['今日もトレーニング開始！','素晴らしいスタートです。','いい調子です！続けて。','あと少し、もう一息！','ラスト1タスク！','🎉 今日も全完了！'];
+  document.getElementById('ring-msg').textContent=msgs[Math.min(done,msgs.length-1)];
 
-  // Ring
-  const done  = TASKS.filter(t => rec.tasks[t.id]).length;
-  const total = TASKS.length;
-  const pct   = Math.round(done/total*100);
-  const circ  = 2 * Math.PI * 44;
-  const fg = document.getElementById('ring-fg');
-  fg.style.strokeDashoffset = circ * (1 - done/total);
-  fg.classList.toggle('complete', done === total);
-  document.getElementById('ring-pct').textContent = pct + '%';
-  document.getElementById('ring-of').textContent  = `${done}/${total} 完了`;
-
-  const msgs = [
-    '今日もトレーニング開始！',
-    '素晴らしいスタートです。',
-    'いい調子です！続けて。',
-    'あと少し、もう一息！',
-    'ラスト1タスク！',
-    '🎉 今日も全完了！'
-  ];
-  document.getElementById('ring-msg').textContent = msgs[Math.min(done, msgs.length-1)];
-
-  // Tasks
-  ['train','speak'].forEach(sec => {
-    const el = document.getElementById(`${sec}-tasks`);
-    el.innerHTML = '';
-    TASKS.filter(t => t.sec === sec).forEach(task => {
-      const on = !!rec.tasks[task.id];
-      const row = document.createElement('div');
-      row.className = 'task-row';
-      row.innerHTML = `
-        <div class="check-circle${on?' on':''}"></div>
-        <span class="task-text${on?' done':''}">${task.label}</span>
-        <span class="task-mins">${task.mins}分</span>`;
-      row.addEventListener('click', () => toggleTask(task.id));
+  ['train','speak'].forEach(sec=>{
+    const el=document.getElementById(`${sec}-tasks`); el.innerHTML='';
+    TASKS.filter(t=>t.sec===sec).forEach(task=>{
+      const on=!!rec.tasks[task.id];
+      const row=document.createElement('div'); row.className='task-row';
+      row.innerHTML=`<div class="check-circle${on?' on':''}"></div><span class="task-text${on?' done':''}">${task.label}</span><span class="task-mins">${task.mins}分</span>`;
+      row.addEventListener('click',()=>toggleTask(task.id));
       el.appendChild(row);
     });
   });
-
-  // Banner
-  document.getElementById('done-banner').classList.toggle('show', done===total);
-
-  // Streak
-  document.getElementById('streak-num').textContent = getStreak();
+  document.getElementById('done-banner').classList.toggle('show',done===total);
+  document.getElementById('streak-num').textContent=getStreak();
 }
-
 function toggleTask(id) {
-  const T  = today();
-  const dk2 = dk(T);
-  if (!db[dk2]) db[dk2] = { tasks:{} };
-  db[dk2].tasks[id] = !db[dk2].tasks[id];
-  save(db);
-  renderToday();
+  const T=today(), dk2=dk(T);
+  if(!db[dk2]) db[dk2]={tasks:{}};
+  db[dk2].tasks[id]=!db[dk2].tasks[id];
+  save(db); renderToday();
 }
 
-/* ═══════════════════════════════════════
-   RENDER METHOD
-═══════════════════════════════════════ */
+/* PHRASE */
+function addPhrase() {
+  const pattern=document.getElementById('ph-pattern').value.trim();
+  const phrase=document.getElementById('ph-phrase').value.trim();
+  const memo=document.getElementById('ph-memo').value.trim();
+  if(!phrase){ alert('英語フレーズを入力してください。'); return; }
+  const now=new Date();
+  const dateStr=`${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')}`;
+  db.phrases.unshift({id:Date.now(),pattern,phrase,memo,date:dateStr});
+  save(db);
+  document.getElementById('ph-pattern').value='';
+  document.getElementById('ph-phrase').value='';
+  document.getElementById('ph-memo').value='';
+  document.getElementById('ph-search').value='';
+  renderPhrases();
+}
+function deletePhrase(id) {
+  if(!confirm('このフレーズを削除しますか？')) return;
+  db.phrases=db.phrases.filter(p=>p.id!==id);
+  save(db); renderPhrases();
+}
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function renderPhrases() {
+  const q=(document.getElementById('ph-search').value||'').trim().toLowerCase();
+  let list=db.phrases||[];
+  if(q) list=list.filter(p=>p.phrase.toLowerCase().includes(q)||p.pattern.toLowerCase().includes(q)||p.memo.toLowerCase().includes(q));
+  document.getElementById('ph-count').textContent=q?`${list.length} 件ヒット（全 ${db.phrases.length} 件）`:`全 ${list.length} 件`;
+  const listEl=document.getElementById('ph-list');
+  if(list.length===0){
+    listEl.innerHTML=`<div class="ph-empty"><span class="em-icon">📭</span>${q?'フレーズが見つかりません。':'まだフレーズが保存されていません。<br>上のフォームから追加してみましょう！'}</div>`;
+    return;
+  }
+  listEl.innerHTML='';
+  const con=document.createElement('div'); con.className='ph-list';
+  list.forEach(p=>{
+    const card=document.createElement('div'); card.className='ph-card';
+    card.innerHTML=`
+      <button class="ph-del" onclick="deletePhrase(${p.id})" title="削除">✕</button>
+      <div class="ph-card-top">
+        ${p.pattern?`<span class="ph-pattern-tag">${escHtml(p.pattern)}</span>`:''}
+        <span class="ph-date">${p.date||''}</span>
+      </div>
+      <div class="ph-phrase">${escHtml(p.phrase)}</div>
+      ${p.memo?`<div class="ph-memo">📌 ${escHtml(p.memo)}</div>`:''}`;
+    con.appendChild(card);
+  });
+  listEl.appendChild(con);
+}
+
+/* METHOD */
 function renderMethod() {
-  const c = document.getElementById('phase-cards');
-  if (c.children.length) return; // already rendered
-  PHASES.forEach(p => {
-    const d = document.createElement('div');
-    d.className = 'phase-card';
-    d.innerHTML = `
-      <div class="pc-month">${p.mo}</div>
-      <div class="pc-title">${p.title}</div>
-      <div class="pc-period">📅 ${p.range}</div>
-      <div class="pc-goal">${p.goal}</div>
-      <ul class="pc-points">${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  const c=document.getElementById('phase-cards');
+  if(c.children.length) return;
+  PHASES.forEach(p=>{
+    const d=document.createElement('div'); d.className='phase-card';
+    d.innerHTML=`<div class="pc-month">${p.mo}</div><div class="pc-title">${p.title}</div><div class="pc-period">📅 ${p.range}</div><div class="pc-goal">${p.goal}</div><ul class="pc-points">${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`;
     c.appendChild(d);
   });
 }
 
-/* ═══════════════════════════════════════
-   RENDER CALENDAR
-═══════════════════════════════════════ */
+/* CALENDAR */
 function renderCalendar() {
-  const T = today();
-  const streak = getStreak();
-
-  // Stats
+  const T=today();
   let totalDays=0, fullDays=0;
-  { let d = new Date(START);
-    const lim = T < END ? T : END;
-    while (d <= lim) {
-      totalDays++;
-      if (getDone(d)===TASKS.length) fullDays++;
-      d.setDate(d.getDate()+1);
+  { let d=new Date(START); const lim=T<END?T:END;
+    while(d<=lim){ totalDays++; if(getDone(d)===TASKS.length) fullDays++; d.setDate(d.getDate()+1); } }
+  document.getElementById('st-streak').textContent=getStreak();
+  document.getElementById('st-days').textContent=fullDays;
+  document.getElementById('st-rate').textContent=totalDays?Math.round(fullDays/totalDays*100)+'%':'0%';
+
+  const con=document.getElementById('cal-container'); con.innerHTML='';
+  for(let mo=4;mo<=10;mo++){
+    const wrap=document.createElement('div'); wrap.className='cal-month';
+    wrap.innerHTML=`<div class="cal-month-title">2026年 ${JP_MONTHS[mo]}</div>`;
+    const grid=document.createElement('div'); grid.className='cal-grid';
+    JP_DAYS.forEach((lbl,i)=>{ const h=document.createElement('div'); h.className='cal-dow'+(i===0?' sun':i===6?' sat':''); h.textContent=lbl; grid.appendChild(h); });
+    const first=new Date(2026,mo,1);
+    for(let i=0;i<first.getDay();i++){ const e=document.createElement('div'); e.className='cal-cell empty'; grid.appendChild(e); }
+    const last=new Date(2026,mo+1,0).getDate();
+    for(let day=1;day<=last;day++){
+      const cell=new Date(2026,mo,day); cell.setHours(0,0,0,0);
+      const el=document.createElement('div');
+      const isToday=cell.getTime()===T.getTime(), inRange=cell>=START&&cell<=END, isFuture=cell>T;
+      if(!inRange) el.className='cal-cell out-range';
+      else if(isFuture) el.className='cal-cell future'+(isToday?' is-today':'');
+      else { const done=getDone(cell); el.className='cal-cell '+(done===TASKS.length?'full':done>0?'partial':'no-rec')+(isToday?' is-today':''); }
+      el.textContent=day; grid.appendChild(el);
     }
-  }
-  document.getElementById('st-streak').textContent = streak;
-  document.getElementById('st-days').textContent   = fullDays;
-  document.getElementById('st-rate').textContent   = totalDays
-    ? Math.round(fullDays/totalDays*100)+'%' : '0%';
-
-  // Calendar grid (always re-render for freshness)
-  const con = document.getElementById('cal-container');
-  con.innerHTML = '';
-
-  // May(4) through Nov(10) 2026
-  for (let mo = 4; mo <= 10; mo++) {
-    const wrap = document.createElement('div');
-    wrap.className = 'cal-month';
-    wrap.innerHTML = `<div class="cal-month-title">2026年 ${JP_MONTHS[mo]}</div>`;
-
-    const grid = document.createElement('div');
-    grid.className = 'cal-grid';
-
-    // DOW headers
-    JP_DAYS.forEach((lbl,i) => {
-      const h = document.createElement('div');
-      h.className = 'cal-dow' + (i===0?' sun':i===6?' sat':'');
-      h.textContent = lbl;
-      grid.appendChild(h);
-    });
-
-    // Empty pads
-    const first = new Date(2026, mo, 1);
-    for (let i=0; i<first.getDay(); i++) {
-      const e = document.createElement('div');
-      e.className = 'cal-cell empty';
-      grid.appendChild(e);
-    }
-
-    // Days
-    const last = new Date(2026, mo+1, 0).getDate();
-    for (let day=1; day<=last; day++) {
-      const cell = new Date(2026, mo, day);
-      cell.setHours(0,0,0,0);
-      const el = document.createElement('div');
-      const isToday = cell.getTime()===T.getTime();
-      const inRange = cell>=START && cell<=END;
-      const isFuture = cell>T;
-
-      if (!inRange) {
-        el.className = 'cal-cell out-range';
-        el.textContent = day;
-      } else if (isFuture) {
-        el.className = 'cal-cell future' + (isToday?' is-today':'');
-        el.textContent = day;
-      } else {
-        const done = getDone(cell);
-        let cls = 'cal-cell ';
-        cls += done===TASKS.length ? 'full' : done>0 ? 'partial' : 'no-rec';
-        if (isToday) cls += ' is-today';
-        el.className = cls;
-        el.textContent = day;
-      }
-
-      grid.appendChild(el);
-    }
-
-    wrap.appendChild(grid);
-    con.appendChild(wrap);
+    wrap.appendChild(grid); con.appendChild(wrap);
   }
 }
 
-/* ═══════════════════════════════════════
-   NAVIGATION
-═══════════════════════════════════════ */
-const VIEWS = ['today','method','calendar'];
-function switchView(name) {
-  VIEWS.forEach(v => {
-    document.getElementById(`view-${v}`).classList.toggle('active', v===name);
-    document.getElementById(`nb-${v}`).classList.toggle('active', v===name);
+/* NAV */
+const VIEWS=['today','phrase','method','calendar'];
+function switchView(name){
+  VIEWS.forEach(v=>{
+    document.getElementById(`view-${v}`).classList.toggle('active',v===name);
+    document.getElementById(`nb-${v}`).classList.toggle('active',v===name);
   });
-  if (name==='method')   renderMethod();
-  if (name==='calendar') renderCalendar();
-  document.querySelector('main').scrollTop = 0;
+  if(name==='phrase')   renderPhrases();
+  if(name==='method')   renderMethod();
+  if(name==='calendar') renderCalendar();
+  document.querySelector('main').scrollTop=0;
 }
 
-/* ═══════════════════════════════════════
-   INIT
-═══════════════════════════════════════ */
+/* INIT */
 renderMethod();
 renderToday();
 </script>
